@@ -1,6 +1,11 @@
-dist/
-packaging/
+coverage/
+test/
 src/
-tests/
-examples/frontend/frontend-running.png
+tsconfig*.json
+tsconfig.eslint.json
+jest.config.js
+eslint.config.js
+scripts/
+docs/
 *.tgz
+examples/frontend/frontend-running.png

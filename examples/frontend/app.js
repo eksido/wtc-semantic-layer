@@ -42,7 +42,7 @@ function parseJson(text, label) {
   try {
     return JSON.parse(text);
   } catch (error) {
-    throw new Error(`${label} is invalid JSON: ${error.message}`);
+    throw new Error(`${label} is invalid JSON: ${error.message}`, { cause: error });
   }
 }
 

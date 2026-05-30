@@ -1,10 +1,50 @@
-*.pyc
-.DS_Store
-__pycache__/
-.pytest_cache/
-.coverage
-examples/frontend/frontend-running.png
-*.tgz
+# Dependencies
+node_modules/
+
+# Build and package output
 build/
+coverage/
 dist/
-*.egg-info/
+*.tgz
+
+# Logs and diagnostics
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime state
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Tool caches
+.cache/
+.eslintcache
+.npm/
+.nyc_output/
+.parcel-cache/
+.turbo/
+
+# Test output
+junit.xml
+test-results/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Generated local artifacts
+examples/frontend/frontend-running.png

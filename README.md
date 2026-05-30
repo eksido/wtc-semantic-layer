@@ -8,7 +8,7 @@ It supports three operating modes:
 - Suggest mappings from physical columns to semantic attributes with confidence scores and explainable evidence.
 - Approve mapping suggestions into a traceable metadata graph that can be exported or served through an HTTP API.
 
-The npm package is dependency-free at runtime and exposes both a programmatic API and the `wtc-semantic-layer` CLI.
+The npm package is authored in TypeScript, emits declaration files, is dependency-free at runtime, and exposes both a programmatic API and the `wtc-semantic-layer` CLI.
 
 ## Install
 
@@ -28,12 +28,19 @@ node ./bin/wtc-semantic-layer.js --help
 
 Programmatic usage:
 
-```js
+```ts
 import {
   approveMappings,
   generateModel,
+  type SemanticModel,
   suggestMappings
 } from "@wetakecontrol/semantic-layer";
+
+declare const glossary: unknown;
+declare const metrics: unknown;
+declare const assets: unknown;
+
+const model: SemanticModel = generateModel(glossary, metrics, assets);
 ```
 
 ## Input Contracts
@@ -156,32 +163,56 @@ Endpoints:
 
 ## Examples
 
-Production usage scripts are available in `examples/`. They do not bundle business datasets; scripts that need metadata read paths from environment variables.
+Production examples are available in `examples/` and are grouped by usage mode:
+
+- `examples/node/` for programmatic package usage
+- `examples/cli/` for batch and steward-review workflows
+- `examples/http/` for API client workflows
+- `examples/ops/` for operational checks and package inspection
+- `examples/frontend/` for the browser console
+
+They do not bundle business datasets. Workflows that need metadata read real file paths from environment variables.
 
 ```bash
-./examples/01_health_check.sh
-./examples/02_cli_version_and_help.sh
+node examples/ops/health-check.mjs
+./examples/ops/inspect-package.sh
 python3 -m http.server 8090 --directory examples/frontend
 ```
 
-Inspect the npm package before publishing:
+Run a complete Node workflow with your own files:
 
 ```bash
-./examples/10_inspect_npm_package.sh
+GLOSSARY_JSON=/secure/path/glossary.json \
+METRICS_JSON=/secure/path/metrics.json \
+ASSETS_JSON=/secure/path/assets.json \
+OUTPUT_DIR=/secure/path/output \
+node examples/node/full-pipeline.mjs
 ```
 
 ## Package Validation
 
-Run tests:
+Run the full quality gate:
 
 ```bash
-npm test
+npm run quality
 ```
 
-Check publish contents:
+The quality gate runs TypeScript checking, ESLint, Jest with 100% coverage thresholds, the production build, and a package dry-run. Check dependency advisories separately:
 
 ```bash
-npm pack --dry-run
+npm audit --audit-level=moderate
+```
+
+## Repository Layout
+
+```text
+bin/       CLI entry point that loads the compiled package
+src/       TypeScript package library, CLI, and API server implementation
+dist/      compiled JavaScript and TypeScript declaration output
+test/      TypeScript Jest suite with 100% coverage thresholds
+examples/  Node, CLI, HTTP, ops, and browser examples
+scripts/   local maintenance commands
+docs/      architecture notes
 ```
 
 ## Production Notes

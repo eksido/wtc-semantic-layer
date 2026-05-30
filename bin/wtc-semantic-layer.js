@@ -1,5 +1,5 @@
 #!/usr/bin/env node
 
-import { main } from "../src-node/cli.js";
+import { main } from "../dist/cli.js";
 
 process.exitCode = await main(process.argv.slice(2));

@@ -1,55 +1,76 @@
-# Usage Examples
+# Examples
 
-These examples are executable usage scripts for real metadata inputs. They do not ship business datasets. Scripts that need metadata files read paths from environment variables.
+These examples are organized by how a production consumer would use the package.
+They do not ship business metadata. Set the documented environment variables to point at your own governed JSON files.
 
-Run from the repository root unless noted otherwise:
+## Layout
 
-```bash
-./examples/01_health_check.sh
+```text
+cli/       Command-line workflows for batch jobs and steward review
+http/      API client workflows for a running service
+node/      Programmatic package usage from Node.js
+ops/       Operational checks and package inspection
+frontend/  Browser console for interactive workflows
 ```
 
-## Scripts
+## Required Metadata Inputs
 
-- `01_health_check.sh` checks the running API.
-- `02_cli_version_and_help.sh` checks the local CLI surface.
-- `03_generate_model_from_files.sh` generates a semantic model from JSON files.
-- `04_suggest_mappings_from_files.sh` generates mapping suggestions from a model and asset file.
-- `05_approve_mappings_from_files.sh` promotes accepted suggestions into a graph.
-- `06_generate_model_via_api.sh` calls the model generation API with JSON files.
-- `07_suggest_mappings_via_api.sh` calls the mapping API with JSON files.
-- `08_approve_mappings_via_api.sh` calls the approval API with JSON files.
-- `09_file_pipeline.sh` runs generate, suggest, and approve as one file-based pipeline.
-- `10_inspect_npm_package.sh` inspects the npm package contents before publish.
+Most workflow examples use these environment variables:
 
-The `frontend/` folder contains a static browser console for running the same workflows against a live API.
+```bash
+export GLOSSARY_JSON=/secure/path/glossary.json
+export METRICS_JSON=/secure/path/metrics.json
+export ASSETS_JSON=/secure/path/assets.json
+```
 
-## Required Input Variables
+Optional output location:
 
-File-based model generation:
+```bash
+export OUTPUT_DIR=/secure/path/semantic-layer-output
+```
+
+## Run A Local API
+
+```bash
+npm run dev:api
+```
+
+## Useful Examples
+
+Run an operational health check:
+
+```bash
+node examples/ops/health-check.mjs
+```
+
+Run the full pipeline through the Node API:
 
 ```bash
 GLOSSARY_JSON=/secure/path/glossary.json \
 METRICS_JSON=/secure/path/metrics.json \
 ASSETS_JSON=/secure/path/assets.json \
-OUTPUT_JSON=/secure/path/semantic-model.json \
-./examples/03_generate_model_from_files.sh
+OUTPUT_DIR=/secure/path/output \
+node examples/node/full-pipeline.mjs
 ```
 
-Mapping suggestions:
+Run the full pipeline through the CLI:
 
 ```bash
-MODEL_JSON=/secure/path/semantic-model.json \
+GLOSSARY_JSON=/secure/path/glossary.json \
+METRICS_JSON=/secure/path/metrics.json \
 ASSETS_JSON=/secure/path/assets.json \
-OUTPUT_JSON=/secure/path/mapping-suggestions.json \
-./examples/04_suggest_mappings_from_files.sh
+OUTPUT_DIR=/secure/path/output \
+./examples/cli/full-pipeline.sh
 ```
 
-Approval:
+Run the full pipeline against the HTTP API:
 
 ```bash
-SUGGESTIONS_JSON=/secure/path/mapping-suggestions.json \
-MODEL_JSON=/secure/path/semantic-model.json \
+API_BASE=http://localhost:8088 \
+GLOSSARY_JSON=/secure/path/glossary.json \
+METRICS_JSON=/secure/path/metrics.json \
 ASSETS_JSON=/secure/path/assets.json \
-OUTPUT_JSON=/secure/path/metadata-graph.json \
-./examples/05_approve_mappings_from_files.sh
+OUTPUT_DIR=/secure/path/output \
+node examples/http/full-pipeline.mjs
 ```
+

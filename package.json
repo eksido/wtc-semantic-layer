@@ -7,20 +7,39 @@
   "bin": {
     "wtc-semantic-layer": "./bin/wtc-semantic-layer.js"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src-node/index.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
   "files": [
     "bin",
-    "src-node",
+    "dist",
     "examples",
     "README.md",
     "LICENSE"
   ],
+  "sideEffects": false,
   "scripts": {
-    "start": "wtc-semantic-layer serve",
-    "test": "node --test",
-    "pack:check": "npm pack --dry-run"
+    "start": "node ./bin/wtc-semantic-layer.js serve",
+    "dev:api": "node ./bin/wtc-semantic-layer.js serve --host 127.0.0.1 --port 8088 --state-dir /tmp/wtc-semantic-layer-state",
+    "dev:frontend": "python3 -m http.server 8090 --directory examples/frontend",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "lint": "eslint .",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --coverage",
+    "test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
+    "pack:check": "npm pack --dry-run",
+    "quality": "npm run typecheck && npm run lint && npm test && npm run build && npm run pack:check",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run quality"
+  },
+  "directories": {
+    "example": "examples",
+    "test": "test"
   },
   "keywords": [
     "semantic-layer",
@@ -31,5 +50,18 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.9.1",
+    "eslint": "^10.4.1",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.11",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.60.0"
   }
 }
