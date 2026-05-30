@@ -20,6 +20,7 @@
     "dist",
     "examples",
     "README.md",
+    "SECURITY.md",
     "LICENSE"
   ],
   "sideEffects": false,
