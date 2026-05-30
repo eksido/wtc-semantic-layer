@@ -1,0 +1,35 @@
+{
+  "name": "@wetakecontrol/semantic-layer",
+  "version": "1.0.0",
+  "description": "Semantic model generation, semantic mapping, and governed metadata graph export.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "wtc-semantic-layer": "./bin/wtc-semantic-layer.js"
+  },
+  "exports": {
+    ".": "./src-node/index.js"
+  },
+  "files": [
+    "bin",
+    "src-node",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "wtc-semantic-layer serve",
+    "test": "node --test",
+    "pack:check": "npm pack --dry-run"
+  },
+  "keywords": [
+    "semantic-layer",
+    "metadata",
+    "governance",
+    "data-catalog",
+    "mapping"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

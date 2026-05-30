@@ -1,0 +1,10 @@
+*.pyc
+.DS_Store
+__pycache__/
+.pytest_cache/
+.coverage
+examples/frontend/frontend-running.png
+*.tgz
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,6 @@
+dist/
+packaging/
+src/
+tests/
+examples/frontend/frontend-running.png
+*.tgz
