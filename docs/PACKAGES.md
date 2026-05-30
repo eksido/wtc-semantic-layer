@@ -1,6 +1,8 @@
 # Package Architecture
 
-This repository contains `@wetakecontrol/semantic-layer`, a TypeScript-first npm package for semantic model generation, mapping suggestions, and metadata graph export.
+This repository contains `@eksido/wtc-semantic-layer`, a TypeScript-first npm package for semantic model generation, mapping suggestions, and metadata graph export.
+
+The package is maintained by Franz Malten Buemann <franz@buemann.dk> for [Eksido.com](https://eksido.com) / [WeTakeControl.eu](https://wetakecontrol.eu).
 
 ## Package Shape
 

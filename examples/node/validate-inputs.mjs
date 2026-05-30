@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { readFile } from "node:fs/promises";
-import { generateModel } from "@wetakecontrol/semantic-layer";
+import { generateModel } from "@eksido/wtc-semantic-layer";
 
 const required = ["GLOSSARY_JSON", "METRICS_JSON", "ASSETS_JSON"];
 for (const name of required) {

@@ -2,6 +2,8 @@
 
 Version `1.0.0` provides a vendor-neutral semantic layer engine for production metadata workflows.
 
+Maintained by Franz Malten Buemann <franz@buemann.dk> for [Eksido.com](https://eksido.com) / [WeTakeControl.eu](https://wetakecontrol.eu).
+
 It supports three operating modes:
 
 - Generate a governed semantic model from business glossary terms, metric definitions, and physical metadata.
@@ -34,7 +36,7 @@ import {
   generateModel,
   type SemanticModel,
   suggestMappings
-} from "@wetakecontrol/semantic-layer";
+} from "@eksido/wtc-semantic-layer";
 
 declare const glossary: unknown;
 declare const metrics: unknown;

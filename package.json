@@ -1,9 +1,18 @@
 {
-  "name": "@wetakecontrol/semantic-layer",
+  "name": "@eksido/wtc-semantic-layer",
   "version": "1.0.0",
   "description": "Semantic model generation, semantic mapping, and governed metadata graph export.",
   "type": "module",
   "license": "Apache-2.0",
+  "author": "Franz Malten Buemann <franz@buemann.dk>",
+  "homepage": "https://eksido.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eksido/wtc-semantic-layer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eksido/wtc-semantic-layer/issues"
+  },
   "bin": {
     "wtc-semantic-layer": "bin/wtc-semantic-layer.js"
   },
@@ -44,6 +53,8 @@
   },
   "keywords": [
     "semantic-layer",
+    "eksido",
+    "wetakecontrol",
     "metadata",
     "governance",
     "data-catalog",

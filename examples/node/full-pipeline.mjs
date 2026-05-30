@@ -2,7 +2,7 @@
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { approveMappings, generateModel, suggestMappings } from "@wetakecontrol/semantic-layer";
+import { approveMappings, generateModel, suggestMappings } from "@eksido/wtc-semantic-layer";
 
 const required = ["GLOSSARY_JSON", "METRICS_JSON", "ASSETS_JSON"];
 for (const name of required) {
