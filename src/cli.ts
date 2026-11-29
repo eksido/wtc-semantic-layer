@@ -8,7 +8,7 @@ import {
 import { loadJsonFile, writeJsonFile } from "./io.js";
 import { serve } from "./server.js";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 type ParsedArgs = Record<string, string | boolean | string[]> & { _: string[] };
 type ServeOptions = Parameters<typeof serve>[0];

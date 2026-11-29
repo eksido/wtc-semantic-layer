@@ -48,7 +48,7 @@ describe("server", () => {
     try {
       await expect(requestJson(server.baseUrl, "/health")).resolves.toEqual({
         response: expect.objectContaining({ status: 200 }),
-        payload: { status: "ok", version: "1.0.0" }
+        payload: { status: "ok", version: "1.0.1" }
       });
 
       const optionsResponse = await fetch(`${server.baseUrl}/v1/models/generate`, { method: "OPTIONS" });

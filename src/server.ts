@@ -5,7 +5,7 @@ import { approveMappings, generateModel, suggestMappings } from "./semantic-laye
 import { writeJsonFile } from "./io.js";
 import { InputValidationError, type JsonObject } from "./models.js";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 export interface ServerOptions {
   host?: string;

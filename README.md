@@ -1,6 +1,6 @@
 # WTC Semantic Layer
 
-Version `1.0.0` provides a vendor-neutral semantic layer engine for production metadata workflows.
+Version `1.0.1` provides a vendor-neutral semantic layer engine for production metadata workflows.
 
 Maintained by Franz Malten Buemann <franz@buemann.dk> for [Eksido.com](https://eksido.com) / [WeTakeControl.eu](https://wetakecontrol.eu).
 
@@ -12,12 +12,27 @@ It supports three operating modes:
 
 The npm package is authored in TypeScript, emits declaration files, is dependency-free at runtime, and exposes both a programmatic API and the `wtc-semantic-layer` CLI.
 
+Source: [wtc-semantic-layer](https://github.com/eksido/wtc-semantic-layer) · [Report an issue](https://github.com/eksido/wtc-semantic-layer/issues).
+
 ## Install
 
-From this repository:
+Install the SDK from npm (Node.js 20 or later):
+
+```bash
+npm install @eksido/wtc-semantic-layer
+```
+
+Run the CLI after installation:
+
+```bash
+npx wtc-semantic-layer --help
+```
+
+From a source checkout, build before linking:
 
 ```bash
 npm install
+npm run build
 npm link
 wtc-semantic-layer --help
 ```

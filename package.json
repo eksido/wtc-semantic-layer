@@ -1,6 +1,6 @@
 {
   "name": "@eksido/wtc-semantic-layer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Semantic model generation, semantic mapping, and governed metadata graph export.",
   "type": "module",
   "license": "Apache-2.0",

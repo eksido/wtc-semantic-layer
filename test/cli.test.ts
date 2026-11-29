@@ -29,7 +29,7 @@ describe("cli", () => {
 
   test("prints version and help", async () => {
     await expect(main(["--version"])).resolves.toBe(0);
-    expect(logSpy).toHaveBeenLastCalledWith("wtc-semantic-layer 1.0.0");
+    expect(logSpy).toHaveBeenLastCalledWith("wtc-semantic-layer 1.0.1");
 
     await expect(main([])).resolves.toBe(0);
     expect(logSpy.mock.calls.at(-1)[0]).toContain("Usage:");
