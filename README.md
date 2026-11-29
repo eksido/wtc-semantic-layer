@@ -12,9 +12,9 @@ It supports three operating modes:
 
 The npm package is authored in TypeScript, emits declaration files, is dependency-free at runtime, and exposes both a programmatic API and the `wtc-semantic-layer` CLI.
 
-Source: [wtc-semantic-layer](https://github.com/eksido/wtc-semantic-layer) · [Report an issue](https://github.com/eksido/wtc-semantic-layer/issues).
+npm: [@eksido/wtc-semantic-layer](https://www.npmjs.com/package/@eksido/wtc-semantic-layer) · Source: [wtc-semantic-layer](https://github.com/eksido/wtc-semantic-layer) · [Report an issue](https://github.com/eksido/wtc-semantic-layer/issues).
 
-## Install
+## Installation
 
 Install the SDK from npm (Node.js 20 or later):
 
@@ -25,7 +25,7 @@ npm install @eksido/wtc-semantic-layer
 Run the CLI after installation:
 
 ```bash
-npx wtc-semantic-layer --help
+npx --package @eksido/wtc-semantic-layer wtc-semantic-layer --help
 ```
 
 From a source checkout, build before linking:
@@ -59,6 +59,16 @@ declare const assets: unknown;
 
 const model: SemanticModel = generateModel(glossary, metrics, assets);
 ```
+
+## Migration
+
+The npm package name is `@eksido/wtc-semantic-layer`. If you already use that
+scoped dependency and import name, no package-name migration is needed.
+The CLI command remains `wtc-semantic-layer`.
+
+The related Control Plane and OpenAPI MCP packages have moved from unscoped
+names to `@eksido` names. Follow their migration instructions when updating
+those dependencies.
 
 ## Input Contracts
 
@@ -238,3 +248,8 @@ docs/      architecture notes
 - The scoring engine combines token overlap, sequence similarity, classification agreement, entity/table context, data type compatibility, glossary links, and metric references.
 - The HTTP API uses only Node.js standard library modules. Deploy behind a reverse proxy or API gateway for TLS, authentication, request limits, and centralized audit logging.
 - Keep steward approval in the workflow for regulated environments. Use `--auto-accept-threshold` only for controlled batch jobs with known precision requirements.
+
+## Related WTC packages
+
+- [WTC Control Plane](https://www.npmjs.com/package/@eksido/wtc-control-plane) — `@eksido/wtc-control-plane`.
+- [WTC OpenAPI MCP](https://www.npmjs.com/package/@eksido/wtc-openapi-mcp) — `@eksido/wtc-openapi-mcp`.
